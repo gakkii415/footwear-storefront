@@ -1,4 +1,1465 @@
-<!doctype html>
-<html lang="ja"><meta charset="utf-8"><title>準備中</title><body><main>準備中</main>
-<!-- app-version:start --><small id="app-version">v1</small><!-- app-version:end -->
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRATA — Beyond the Pavement.</title>
+<style>
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(assets/montserrat-900.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/roboto-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/roboto-700.ttf) format('truetype');
+}
+
+  :root {
+    --bg-page: #ffffff;
+    --bg-cell: #f0f0f0;
+    --bg-band: #f0eeee;
+    --bg-nature: #d4d4d4;
+    --bg-hero-load: #777777;
+    --ink: #111111;
+    --ink-black: #000000;
+    --ink-white: #ffffff;
+    --accent: #ff6500;
+    --muted-search: #999999;
+    --muted-footer: #888888;
+    --muted-placeholder: #666666;
+    --rule: #dddddd;
+    --inset: 5%;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  html {
+    background-color: var(--bg-page);
+    color: var(--ink);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  /* Header */
+  .site-header {
+    height: 63px;
+    background-color: var(--bg-page);
+    padding: 13px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+  }
+
+  .header-left,
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--ink);
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .header-link {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .header-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease-out;
+  }
+
+  .header-link:hover::after,
+  .header-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--ink);
+  }
+
+  .search-label {
+    font-size: 8px;
+    font-weight: 400;
+    color: var(--muted-search);
+    letter-spacing: 0.4px;
+    line-height: 1;
+    margin-top: -2px;
+  }
+
+  .bag-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 24px;
+    color: var(--ink);
+  }
+
+  /* Full-bleed Photographic Bands */
+  .photo-band {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-band);
+  }
+
+  .photo-band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(0, 0, 0, 0.14) 50%,
+      rgba(0, 0, 0, 0.24) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .photo-band-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+  }
+
+  /* Campaign Hero */
+  .band-campaign {
+    height: 711px;
+    background-color: var(--bg-hero-load);
+  }
+
+  .band-campaign .photo-band-img {
+    transform: scale(1.04);
+    animation: heroSettle 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes heroSettle {
+    from { transform: scale(1.04); }
+    to { transform: scale(1); }
+  }
+
+  .campaign-copy {
+    position: absolute;
+    top: 265px;
+    left: var(--inset);
+    right: var(--inset);
+    text-align: center;
+    z-index: 2;
+    color: var(--ink-white);
+  }
+
+  .campaign-wordmark-wrap {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .campaign-wordmark {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 128px;
+    line-height: 128px;
+    letter-spacing: -2px;
+    color: var(--ink-white);
+    text-transform: uppercase;
+    transform: translateY(100%);
+    animation: wordmarkReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  }
+
+  @keyframes wordmarkReveal {
+    from {
+      transform: translateY(100%);
+      letter-spacing: -2px;
+    }
+    to {
+      transform: translateY(0);
+      letter-spacing: -5px;
+    }
+  }
+
+  .campaign-slogan {
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    color: var(--ink-white);
+    opacity: 0;
+    animation: sloganFade 400ms ease-out 500ms forwards;
+  }
+
+  @keyframes sloganFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Standard Story Bands (Collection, Technology, Community) */
+  .band-story {
+    height: 696px;
+  }
+
+  .band-story .photo-band-img {
+    transform: scale(1.03);
+    transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .band-story.is-visible .photo-band-img {
+    transform: scale(1);
+  }
+
+  .band-copy {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 10%);
+    max-width: 590px;
+    text-align: center;
+    z-index: 2;
+    color: var(--ink-white);
+  }
+
+  .band-collection .band-copy { top: 354px; }
+  .band-technology .band-copy { top: 286px; }
+  .band-community .band-copy { top: 144px; }
+
+  .band-heading {
+    font-size: 30px;
+    line-height: 33px;
+    font-weight: 400;
+    color: var(--ink-white);
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 600ms ease-out, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .band-statement {
+    margin-top: 24px;
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 400;
+    color: var(--ink-white);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 600ms ease-out 150ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+
+  .band-story.is-visible .band-heading,
+  .band-story.is-visible .band-statement {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 35px;
+    width: 288px;
+    height: 41px;
+    background-color: var(--ink-white);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .btn-outline:hover,
+  .btn-outline:focus-visible {
+    background-color: var(--ink);
+    color: var(--ink-white);
+  }
+
+  .btn-outline:active {
+    background-color: var(--ink-black);
+    border-color: var(--ink-black);
+    color: var(--ink-white);
+  }
+
+  /* Product Rail */
+  .section-rail {
+    background-color: var(--bg-page);
+    padding: 56px var(--inset) 56px;
+  }
+
+  .rail-viewport {
+    width: 100%;
+    max-width: 930px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .rail-track {
+    display: grid;
+    grid-template-columns: repeat(5, 178px);
+    gap: 10px;
+    transition: transform 450ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .product-card {
+    background-color: var(--bg-cell);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .section-rail.is-visible .product-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-rail.is-visible .product-card:nth-child(2) { transition-delay: 60ms; }
+  .section-rail.is-visible .product-card:nth-child(3) { transition-delay: 120ms; }
+  .section-rail.is-visible .product-card:nth-child(4) { transition-delay: 180ms; }
+  .section-rail.is-visible .product-card:nth-child(5) { transition-delay: 240ms; }
+
+  .product-img-wrap {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background-color: var(--bg-cell);
+  }
+
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms ease-out;
+  }
+
+  .product-card:hover .product-img-wrap img {
+    transform: scale(1.03);
+  }
+
+  .product-meta {
+    height: 159px;
+    padding: 16px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-name {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    color: var(--ink);
+  }
+
+  .product-price {
+    margin-top: 22px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    color: var(--ink);
+  }
+
+  .carousel-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .arrow-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--ink);
+    background-color: var(--bg-page);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .arrow-btn:hover,
+  .arrow-btn:focus-visible {
+    background-color: var(--ink);
+    color: var(--ink-white);
+  }
+
+  /* Gear Carousel */
+  .section-gear {
+    background-color: var(--bg-page);
+    padding: 56px var(--inset) 56px;
+  }
+
+  .gear-viewport {
+    width: 100%;
+    max-width: 1008px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .gear-track {
+    display: grid;
+    grid-template-columns: repeat(3, 316px);
+    gap: 30px;
+    transition: transform 450ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .gear-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gear-img-wrap {
+    width: 100%;
+    height: 368px;
+    overflow: hidden;
+    background-color: var(--bg-band);
+  }
+
+  .gear-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms ease-out;
+  }
+
+  .gear-card:hover .gear-img-wrap img {
+    transform: scale(1.03);
+  }
+
+  .gear-name {
+    margin-top: 22px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .section-gear .carousel-arrows {
+    margin-top: 32px;
+  }
+
+  /* Lifestyle Band */
+  .band-lifestyle {
+    height: 696px;
+    overflow: hidden;
+  }
+
+  .band-lifestyle::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0.15) 70%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  }
+
+  .band-lifestyle .photo-band-img {
+    height: 115%;
+    position: absolute;
+    top: -7.5%;
+    left: 0;
+    width: 100%;
+    will-change: transform;
+  }
+
+  .strata-life-wordmark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -62px;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 218px;
+    line-height: 218px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    white-space: nowrap;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Nature Strip */
+  .band-nature {
+    width: 100%;
+    height: 418px;
+    background-color: var(--bg-nature);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .nature-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nature-frame:nth-child(2) {
+    transition-delay: 120ms;
+  }
+
+  .band-nature.is-visible .nature-frame {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .nature-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: var(--bg-page);
+    border-top: 1px solid var(--rule);
+    padding: 39px var(--inset) 25px;
+    min-height: 318px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 215px repeat(3, minmax(120px, 180px));
+    gap: 30px;
+    align-items: start;
+  }
+
+  .footer-wordmark {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 54px;
+    line-height: 54px;
+    letter-spacing: -2px;
+    color: var(--ink);
+  }
+
+  .footer-col-label {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 12px;
+    color: var(--muted-footer);
+    margin-bottom: 18px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-social {
+    margin-top: 65px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--ink-black);
+  }
+
+  .footer-copyright {
+    margin-top: 70px;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 12px;
+    color: var(--muted-footer);
+  }
+
+  /* Newsletter Bar */
+  .newsletter-bar {
+    background-color: var(--bg-page);
+    border-top: 1px solid var(--rule);
+    padding: 13px var(--inset);
+    display: grid;
+    grid-template-columns: 59% 41%;
+    align-items: start;
+  }
+
+  .newsletter-form-row {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+    max-width: 100%;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--ink);
+    padding: 8px 12px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink);
+    background-color: var(--bg-page);
+    outline: none;
+  }
+
+  .newsletter-input::placeholder {
+    color: var(--muted-placeholder);
+  }
+
+  .newsletter-submit {
+    background-color: var(--ink-black);
+    border: 1px solid var(--ink-black);
+    color: var(--ink-white);
+    font-size: 12px;
+    font-weight: 400;
+    padding: 9px 13px;
+    white-space: nowrap;
+    transition: opacity 160ms ease;
+  }
+
+  .newsletter-submit:hover {
+    opacity: 0.85;
+  }
+
+  .newsletter-consent {
+    margin-top: 13px;
+    font-size: 10px;
+    line-height: 14px;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+  }
+
+  .newsletter-email {
+    margin-top: 18px;
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--ink);
+  }
+
+  .newsletter-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 15px;
+    padding-top: 2px;
+  }
+
+  .newsletter-right a {
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--ink);
+  }
+
+  .newsletter-right a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive <= 1080px (keep rails fluid before 900px) */
+  @media (max-width: 1080px) {
+    .rail-track {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .gear-track {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .strata-life-wordmark {
+      font-size: 15vw;
+      line-height: 1;
+      bottom: -3.5vw;
+    }
+  }
+
+  /* Responsive <= 900px */
+  @media (max-width: 900px) {
+    .strata-life-wordmark {
+      font-size: calc(100vw / 15 * 2.15);
+      font-size: 14.5vw;
+      line-height: 1;
+      bottom: -3.5vw;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .footer-wordmark-col {
+      grid-column: 1 / -1;
+      margin-bottom: 16px;
+    }
+
+    .footer-wordmark {
+      font-size: 45px;
+      line-height: 45px;
+    }
+
+    .footer-social {
+      margin-top: 40px;
+    }
+
+    .footer-copyright {
+      margin-top: 32px;
+    }
+
+    .newsletter-bar {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .newsletter-right {
+      justify-content: flex-end;
+    }
+  }
+
+  /* Responsive <= 600px */
+  @media (max-width: 600px) {
+    .site-header {
+      height: 60px;
+      padding: 12px 16px;
+    }
+
+    .header-left,
+    .header-right,
+    .header-nav {
+      gap: 14px;
+    }
+
+    .header-link {
+      font-size: 12px;
+    }
+
+    .band-campaign {
+      height: 550px;
+    }
+
+    .campaign-copy {
+      top: 210px;
+    }
+
+    .campaign-wordmark {
+      font-size: 78px;
+      line-height: 78px;
+      letter-spacing: -3px;
+    }
+
+    .band-story,
+    .band-lifestyle {
+      height: 560px;
+    }
+
+    .band-collection .band-copy,
+    .band-technology .band-copy,
+    .band-community .band-copy {
+      top: 230px;
+    }
+
+    .band-heading {
+      font-size: 26px;
+      line-height: 30px;
+    }
+
+    .band-statement {
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      max-width: 288px;
+    }
+
+    .rail-track {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product-img-wrap {
+      height: 160px;
+    }
+
+    .product-meta {
+      height: auto;
+      padding: 12px;
+    }
+
+    .gear-track {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .gear-img-wrap {
+      height: 180px;
+    }
+
+    .band-nature {
+      height: 250px;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 15px;
+    }
+
+    .footer-wordmark-col {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .band-campaign .photo-band-img,
+    .campaign-wordmark,
+    .campaign-slogan {
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    .campaign-wordmark {
+      letter-spacing: -5px;
+    }
+    .band-story .photo-band-img,
+    .band-heading,
+    .band-statement,
+    .product-card,
+    .nature-frame {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+      clip-path: none !important;
+    }
+    .product-card:hover .product-img-wrap img,
+    .gear-card:hover .gear-img-wrap img {
+      transform: none !important;
+    }
+    .btn-outline {
+      transition: background-color 120ms ease, color 120ms ease !important;
+    }
+  }
+</style>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="2" y1="6" x2="22" y2="6"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="2" y1="18" x2="22" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#collection" class="header-link">Shop</a>
+        <a href="#strata-life" class="header-link">Strata Life</a>
+        <a href="#technology" class="header-link">Technology</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <span class="search-label">SEARCH</span>
+      </button>
+      <button class="bag-btn" type="button" aria-label="Shopping Bag">
+        <svg width="21" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1 13H6L5 8z"></path>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Campaign Hero -->
+    <section class="photo-band band-campaign" aria-label="STRATA Campaign">
+      <img
+        class="photo-band-img"
+        src="assets/0.jpg"
+        alt="Dark hiking boot with white sole and bright orange-red lacing resting on rough grey rock in hard sunlight"
+        width="1440"
+        height="711"
+        data-img="0"
+      >
+      <div class="campaign-copy">
+        <div class="campaign-wordmark-wrap">
+          <h1 class="campaign-wordmark">STRATA</h1>
+        </div>
+        <p class="campaign-slogan">Beyond the Pavement.</p>
+      </div>
+    </section>
+
+    <!-- Collection Band -->
+    <section id="collection" class="photo-band band-story band-collection" data-reveal>
+      <img
+        class="photo-band-img"
+        src="assets/1.jpg"
+        alt="Dark teal hiking boot in side profile on a warm pale surface with soft light"
+        width="1440"
+        height="696"
+        data-img="1"
+      >
+      <div class="band-copy">
+        <h2 class="band-heading">THE COLLECTION</h2>
+        <p class="band-statement">From the concrete jungle to the rugged mountains, our shoes are designed to take you beyond the pavement.</p>
+        <a href="#products" class="btn-outline">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- Product Rail -->
+    <section id="products" class="section-rail" aria-label="Featured Footwear" data-reveal>
+      <div class="rail-viewport">
+        <div class="rail-track" id="productRailTrack">
+          <article class="product-card">
+            <a href="#collection">
+              <div class="product-img-wrap">
+                <img
+                  src="assets/2.jpg"
+                  alt="MOTION black running shoe with white wavy sole in side profile"
+                  width="178"
+                  height="220"
+                  data-img="2"
+                >
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">MOTION</h3>
+                <p class="product-price">$140.00</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="#collection">
+              <div class="product-img-wrap">
+                <img
+                  src="assets/3.jpg"
+                  alt="FLOW black knit upper running shoe in side profile"
+                  width="178"
+                  height="220"
+                  data-img="2"
+                >
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">FLOW</h3>
+                <p class="product-price">$120.00</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="#collection">
+              <div class="product-img-wrap">
+                <img
+                  src="assets/4.jpg"
+                  alt="PULSE white trail shoe with dark textured sole in side profile"
+                  width="178"
+                  height="220"
+                  data-img="2"
+                >
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">PULSE</h3>
+                <p class="product-price">$160.00</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="#collection">
+              <div class="product-img-wrap">
+                <img
+                  src="assets/5.jpg"
+                  alt="GRIT bright orange-red low trail shoe in side profile"
+                  width="178"
+                  height="220"
+                  data-img="2"
+                >
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">GRIT</h3>
+                <p class="product-price">$140.00</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="#collection">
+              <div class="product-img-wrap">
+                <img
+                  src="assets/6.jpg"
+                  alt="RIDGE dark teal hiking boot in side profile"
+                  width="178"
+                  height="220"
+                  data-img="2"
+                >
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">RIDGE</h3>
+                <p class="product-price">$180.00</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <div class="carousel-arrows">
+        <button class="arrow-btn" type="button" id="railPrev" aria-label="Previous product">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="arrow-btn" type="button" id="railNext" aria-label="Next product">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Technology Band -->
+    <section id="technology" class="photo-band band-story band-technology" data-reveal>
+      <img
+        class="photo-band-img"
+        src="assets/7.jpg"
+        alt="Low-angle close-up of an orange-red shoe tread pressing into dark wet rock"
+        width="1440"
+        height="696"
+        data-img="3"
+      >
+      <div class="band-copy">
+        <h2 class="band-heading">THE TECHNOLOGY</h2>
+        <p class="band-statement">Innovative design meets cutting-edge technology to create shoes that are not only stylish but also built to perform.</p>
+        <a href="#technology" class="btn-outline">Our Technology</a>
+      </div>
+    </section>
+
+    <!-- Community Band -->
+    <section class="photo-band band-story band-community" data-reveal>
+      <img
+        class="photo-band-img"
+        src="assets/8.jpg"
+        alt="Wide softly focused woodland trail lined with tall trees and golden sunlight"
+        width="1440"
+        height="696"
+        data-img="4"
+      >
+      <div class="band-copy">
+        <h2 class="band-heading">JOIN THE COMMUNITY</h2>
+        <p class="band-statement">Be part of the Strata revolution. Join our community of like-minded individuals who are passionate about exploring the world and pushing boundaries.</p>
+      </div>
+    </section>
+
+    <!-- Gear Carousel -->
+    <section class="section-gear" aria-label="Gear Categories">
+      <div class="gear-viewport">
+        <div class="gear-track" id="gearTrack">
+          <article class="gear-card">
+            <a href="#products">
+              <div class="gear-img-wrap">
+                <img
+                  src="assets/9.jpg"
+                  alt="Black shoe with a white wavy sole in side profile"
+                  width="316"
+                  height="368"
+                  data-img="5"
+                >
+              </div>
+              <h3 class="gear-name">FOOTWEAR</h3>
+            </a>
+          </article>
+
+          <article class="gear-card">
+            <a href="#products">
+              <div class="gear-img-wrap">
+                <img
+                  src="assets/10.jpg"
+                  alt="Small white zippered running pouch with black strap and orange-red label"
+                  width="316"
+                  height="368"
+                  data-img="5"
+                >
+              </div>
+              <h3 class="gear-name">ACCESSORIES</h3>
+            </a>
+          </article>
+
+          <article class="gear-card">
+            <a href="#products">
+              <div class="gear-img-wrap">
+                <img
+                  src="assets/11.jpg"
+                  alt="Bright orange-red ankle socks laid flat and overlapping"
+                  width="316"
+                  height="368"
+                  data-img="5"
+                >
+              </div>
+              <h3 class="gear-name">SOCKS</h3>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <div class="carousel-arrows">
+        <button class="arrow-btn" type="button" id="gearPrev" aria-label="Previous category">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="arrow-btn" type="button" id="gearNext" aria-label="Next category">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Lifestyle Band -->
+    <section id="strata-life" class="photo-band band-lifestyle" aria-label="Strata Life">
+      <img
+        class="photo-band-img"
+        id="lifestyleImg"
+        src="assets/12.jpg"
+        alt="Runner in rust-red jacket striding along a paved track beside a city rail platform"
+        width="1440"
+        height="696"
+        data-img="6"
+      >
+      <div class="strata-life-wordmark" aria-hidden="true">STRATA LIFE</div>
+    </section>
+
+    <!-- Nature Strip -->
+    <section class="band-nature" aria-label="Mountain and Trail" data-reveal>
+      <div class="nature-frame">
+        <img
+          src="assets/13.jpg"
+          alt="Hiker in mustard jacket and grey beanie on a rocky ridge above a snowfield"
+          width="720"
+          height="418"
+          data-img="7"
+        >
+      </div>
+      <div class="nature-frame">
+        <img
+          src="assets/14.jpg"
+          alt="Dark teal boot stepping onto lichen-covered rock in warm sun"
+          width="720"
+          height="418"
+          data-img="7"
+        >
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-wordmark-col">
+        <div class="footer-wordmark">STRATA</div>
+      </div>
+
+      <div>
+        <div class="footer-col-label">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#products">Shop All</a></li>
+          <li><a href="#products">Footwear</a></li>
+          <li><a href="#products">Accessories</a></li>
+          <li><a href="#products">Socks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-label">Information</div>
+        <ul class="footer-links">
+          <li><a href="#newsletter">Contact</a></li>
+          <li><a href="#newsletter">FAQ</a></li>
+          <li><a href="#newsletter">Shipping</a></li>
+          <li><a href="#newsletter">Privacy Policy</a></li>
+          <li><a href="#newsletter">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-label">About</div>
+        <ul class="footer-links">
+          <li><a href="#strata-life">Strata Life</a></li>
+          <li><a href="#technology">Technology</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-social" aria-label="Social Media">
+      <a href="#newsletter" class="social-link" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+        </svg>
+      </a>
+      <a href="#newsletter" class="social-link" aria-label="Twitter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22.162 5.656a8.384 8.384 0 0 1-2.402.658A4.196 4.196 0 0 0 21.6 4c-.82.488-1.719.83-2.656 1.015a4.182 4.182 0 0 0-7.126 3.814 11.874 11.874 0 0 1-8.62-4.37 4.168 4.168 0 0 0-.566 2.103c0 1.45.738 2.731 1.86 3.481a4.168 4.168 0 0 1-1.894-.523v.052a4.185 4.185 0 0 0 3.355 4.101 4.21 4.21 0 0 1-1.89.072A4.185 4.185 0 0 0 7.97 16.65a8.394 8.394 0 0 1-6.191 1.732 11.83 11.83 0 0 0 6.41 1.88c7.693 0 11.9-6.373 11.9-11.9 0-.18-.005-.362-.013-.54a8.496 8.496 0 0 0 2.087-2.165z"></path>
+        </svg>
+      </a>
+      <a href="#newsletter" class="social-link" aria-label="Pinterest">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.357 9.327-.088-.792-.167-2.008.035-2.872.182-.78 1.175-4.978 1.175-4.978s-.3-.6-.3-1.487c0-1.392.807-2.432 1.812-2.432.854 0 1.267.641 1.267 1.41 0 .859-.547 2.143-.829 3.333-.236.996.499 1.808 1.482 1.808 1.779 0 3.146-1.876 3.146-4.584 0-2.397-1.722-4.073-4.182-4.073-2.849 0-4.521 2.137-4.521 4.345 0 .86.331 1.783.745 2.284a.3.3 0 0 1 .069.288c-.076.316-.244.996-.277 1.135-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"></path>
+        </svg>
+      </a>
+      <a href="#newsletter" class="social-link" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path>
+        </svg>
+      </a>
+      <a href="#newsletter" class="social-link" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer-copyright">&copy; STRATA &nbsp; <!-- app-version:start --><small id="app-version">v2</small><!-- app-version:end --></div>
+  </footer>
+
+  <!-- Newsletter Bar -->
+  <section id="newsletter" class="newsletter-bar" aria-label="Newsletter Signup">
+    <div class="newsletter-left">
+      <form class="newsletter-form-row" id="newsletterForm">
+        <input
+          type="email"
+          class="newsletter-input"
+          placeholder="Enter Email Address"
+          aria-label="Enter Email Address"
+          required
+        >
+        <button type="submit" class="newsletter-submit">Submit</button>
+      </form>
+      <p class="newsletter-consent">By subscribing you are consenting to receive marketing communications from Strata. You can unsubscribe at any time.</p>
+
+    </div>
+
+    <div class="newsletter-right">
+      <a href="#newsletter">Instagram</a>
+      <a href="#newsletter">Facebook</a>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll-triggered reveals
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.18 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      // Lifestyle band subtle parallax (0.9x scroll speed)
+      const lifestyleSection = document.getElementById('strata-life');
+      const lifestyleImg = document.getElementById('lifestyleImg');
+      if (!reducedMotion && lifestyleSection && lifestyleImg) {
+        let ticking = false;
+        const updateParallax = () => {
+          const rect = lifestyleSection.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          if (rect.bottom > 0 && rect.top < vh) {
+            const progress = (rect.top - vh * 0.5) * 0.1;
+            const clamped = Math.max(-45, Math.min(45, progress));
+            lifestyleImg.style.transform = 'translate3d(0, ' + clamped.toFixed(1) + 'px, 0)';
+          }
+          ticking = false;
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              window.requestAnimationFrame(updateParallax);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+        updateParallax();
+      }
+
+      // Rail and carousel arrow stepping (rotates items smoothly)
+      function setupCarousel(trackId, prevId, nextId) {
+        const track = document.getElementById(trackId);
+        const prev = document.getElementById(prevId);
+        const next = document.getElementById(nextId);
+        if (!track || !prev || !next) return;
+
+        let animating = false;
+        const slide = (dir) => {
+          if (animating) return;
+          const items = track.children;
+          if (items.length < 2) return;
+          const step = items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || '0');
+          if (reducedMotion) {
+            if (dir === 1) track.appendChild(items[0]);
+            else track.insertBefore(items[items.length - 1], items[0]);
+            return;
+          }
+          animating = true;
+          if (dir === 1) {
+            track.style.transition = 'transform 450ms cubic-bezier(0.45, 0, 0.25, 1)';
+            track.style.transform = 'translateX(-' + step + 'px)';
+            setTimeout(() => {
+              track.style.transition = 'none';
+              track.appendChild(items[0]);
+              track.style.transform = 'translateX(0)';
+              animating = false;
+            }, 460);
+          } else {
+            track.style.transition = 'none';
+            track.insertBefore(items[items.length - 1], items[0]);
+            track.style.transform = 'translateX(-' + step + 'px)';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                track.style.transition = 'transform 450ms cubic-bezier(0.45, 0, 0.25, 1)';
+                track.style.transform = 'translateX(0)';
+                setTimeout(() => {
+                  animating = false;
+                }, 460);
+              });
+            });
+          }
+        };
+
+        prev.addEventListener('click', () => slide(-1));
+        next.addEventListener('click', () => slide(1));
+      }
+
+      setupCarousel('productRailTrack', 'railPrev', 'railNext');
+      setupCarousel('gearTrack', 'gearPrev', 'gearNext');
+
+    })();
+  </script>
+  <dialog id="store" aria-labelledby="panel-title">
+    <header>
+      <h2 id="panel-title" tabindex="-1"></h2>
+      <button type="button" class="arrow-btn" aria-label="Close" data-action="close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 4L20 20M20 4L4 20"/>
+        </svg>
+      </button>
+    </header>
+    <div id="panel-body"></div>
+  </dialog>
+  <script src="shop.js"></script>
+</body>
+</html>
